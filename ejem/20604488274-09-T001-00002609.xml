@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<DespatchAdvice xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2">
+	<ext:UBLExtensions><ext:UBLExtension><ext:ExtensionContent><ds:Signature Id="SET001-00002609"><SignedInfo xmlns="http://www.w3.org/2000/09/xmldsig#"><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315" /><SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" /><DigestValue>rNNcA6F4bcjBCYJ/f1DDN+/UFO8JbHTJ8cmYC3E8maQ=</DigestValue></Reference></SignedInfo><SignatureValue xmlns="http://www.w3.org/2000/09/xmldsig#">eiTWj4Z8MXZS35eB7vrMTbcJrj6e46KPHcuKuVkr61TuFjxQyRLnTh7hhOqbNKpXl3rSEN2j1FtB/tLPMC0khXR8y3yIkubLc45ZpvJE33jppYuNHGbzRbw0GKNrf26rsnkUxQRvOacHJI5VTk0dIXACCqdCOm80EMK37Ib5+nmqJ7fu8VqS9fDIfXWXhYa0u/uP4gKYDxk5mY/IwefwK2C2XaHFi0IavF6UBKBZm0O7o/B1B9U92s3NqUFtDort0ri/GVwyXZI3PhtuyjAZR2Niw6vt3skcc5JmGHvraFzJBYQGftJoy+sLc6J63VOLQ0spgrkmx6hRGMJ72AHMwQ==</SignatureValue><KeyInfo xmlns="http://www.w3.org/2000/09/xmldsig#"><X509Data><X509SubjectName>CN=||USO TRIBUTARIO|| SUTRIMEX PERU S.A.C. CDT 20604488274, OU=20604488274, OU=EREP_SUNAT_2025000628512, OID.2.5.4.97=NTRPE-20604488274, O=SUTRIMEX PERU S.A.C., L=ATE, S=LIMA-LIMA, C=PE</X509SubjectName><X509Certificate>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</X509Certificate></X509Data></KeyInfo></ds:Signature></ext:ExtensionContent></ext:UBLExtension></ext:UBLExtensions>
+	<cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+	<cbc:CustomizationID>2.0</cbc:CustomizationID>
+	<cbc:ID>T001-00002609</cbc:ID>
+	<cbc:IssueDate>2026-06-15</cbc:IssueDate>
+	<cbc:IssueTime>08:27:00</cbc:IssueTime>
+	<cbc:DespatchAdviceTypeCode listAgencyName="PE:SUNAT" listName="Tipo de Documento" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo01">09</cbc:DespatchAdviceTypeCode>
+	<cac:Signature>
+		<cbc:ID>SET001-00002609</cbc:ID>
+		<cac:SignatoryParty>
+			<cac:PartyIdentification>
+				<cbc:ID>20604488274</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name><![CDATA[SUTRIMEX PERU S.A.C.]]></cbc:Name>
+			</cac:PartyName>
+		</cac:SignatoryParty>
+		<cac:DigitalSignatureAttachment>
+			<cac:ExternalReference>
+				<cbc:URI>SET001-00002609</cbc:URI>
+			</cac:ExternalReference>
+		</cac:DigitalSignatureAttachment>
+	</cac:Signature>
+	<cac:DespatchSupplierParty>
+		<cac:Party>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="6" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">20604488274</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>SUTRIMEX PERU S.A.C.</cbc:RegistrationName>
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:DespatchSupplierParty>
+	<cac:DeliveryCustomerParty>
+		<cac:Party>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="6" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">20340584237</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>CAMPOSOL S.A.</cbc:RegistrationName>
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:DeliveryCustomerParty>
+	<cac:Shipment>
+		<cbc:ID>SUNAT_Envio</cbc:ID>
+		<cbc:HandlingCode listAgencyName="PE:SUNAT" listName="Motivo de traslado" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo20">13</cbc:HandlingCode>
+		<cbc:HandlingInstructions>TRASLADO DE ENVASES</cbc:HandlingInstructions>
+		<cbc:GrossWeightMeasure unitCode="KGM">750.000</cbc:GrossWeightMeasure>
+		<cbc:SpecialInstructions>SUNAT_Envio_IndicadorVehiculoConductoresTransp</cbc:SpecialInstructions>
+		<cac:ShipmentStage>
+			<cbc:TransportModeCode listAgencyName="PE:SUNAT" listName="Modalidad de traslado" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo18">01</cbc:TransportModeCode>
+			<cac:TransitPeriod>
+				<cbc:StartDate>2026-06-15</cbc:StartDate>
+			</cac:TransitPeriod>
+			<cac:CarrierParty>
+				<cac:PartyIdentification>
+					<cbc:ID schemeID="6" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">10466734905</cbc:ID>
+				</cac:PartyIdentification>
+				<cac:PartyLegalEntity>
+					<cbc:RegistrationName>06-10466734905-ARMAS CALDERON DAMIAN</cbc:RegistrationName>
+					<cbc:CompanyID>1312170CNG</cbc:CompanyID>
+				</cac:PartyLegalEntity>
+			</cac:CarrierParty>
+			<cac:LoadingTransportEvent>
+				<cbc:OccurrenceDate>2026-06-15</cbc:OccurrenceDate>
+			</cac:LoadingTransportEvent>
+			<cac:DriverPerson>
+				<cbc:ID schemeID="1" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">44283459</cbc:ID>
+				<cbc:FirstName>YSAIAS</cbc:FirstName>
+				<cbc:FamilyName>HERRERA  RODAS</cbc:FamilyName>
+				<cbc:JobTitle>Principal</cbc:JobTitle>
+				<cac:IdentityDocumentReference>
+					<cbc:ID>D44283459</cbc:ID>
+				</cac:IdentityDocumentReference>
+			</cac:DriverPerson>
+		</cac:ShipmentStage>
+		<cac:Delivery>
+			<cac:DeliveryAddress>
+				<cbc:ID schemeName="Ubigeos" schemeAgencyName="PE:INEI">131202</cbc:ID>
+				<cac:AddressLine>
+					<cbc:Line>CAR.PANAMERICANA NORTE KM. 497 FND. FUNDO AGRICULTOR</cbc:Line>
+				</cac:AddressLine>
+			</cac:DeliveryAddress>
+			<cac:Despatch>
+				<cac:DespatchAddress>
+					<cbc:ID schemeName="Ubigeos" schemeAgencyName="PE:INEI">020801</cbc:ID>
+					<cac:AddressLine>
+						<cbc:Line>Sector Carrizal Predio Carrizal Otra Parcela Nro.UCE03016 LT.2</cbc:Line>
+					</cac:AddressLine>
+				</cac:DespatchAddress>
+			</cac:Despatch>
+		</cac:Delivery>
+		<cac:TransportHandlingUnit>
+			<cac:TransportEquipment>
+				<cbc:ID>CDP898</cbc:ID>
+				<cac:ApplicableTransportMeans>
+					<cbc:RegistrationNationalityID>13M25000613E</cbc:RegistrationNationalityID>
+				</cac:ApplicableTransportMeans>
+			</cac:TransportEquipment>
+		</cac:TransportHandlingUnit>
+	</cac:Shipment>
+	<cac:DespatchLine>
+		<cbc:ID>1</cbc:ID>
+		<cbc:DeliveredQuantity unitCode="NIU" unitCodeListID="UN/ECE rec 20" unitCodeListAgencyName="United Nations Economic Commission for Europe">500.0000000000</cbc:DeliveredQuantity>
+		<cac:OrderLineReference>
+			<cbc:LineID>1</cbc:LineID>
+		</cac:OrderLineReference>
+		<cac:Item>
+			<cbc:Description>JABA COSECHERA</cbc:Description>
+			<cac:SellersItemIdentification>
+				<cbc:ID>PD00008</cbc:ID>
+			</cac:SellersItemIdentification>
+		</cac:Item>
+	</cac:DespatchLine>
+</DespatchAdvice>
