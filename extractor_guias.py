@@ -94,24 +94,25 @@ def procesar_pdf(ruta: str, tipo_guia: str) -> list[dict]:
         filas: list[dict] = []
         for item in datos.get('items', []):
             fila = {
-                'fecha_emision':    datos.get('fecha_emision', ''),
-                'numero_guia':      datos.get('numero_guia', ''),
-                'ruc_cliente':      datos.get('ruc_cliente', ''),
-                'cliente':          datos.get('cliente', ''),
-                'ruc_proveedor':    datos.get('ruc_proveedor', ''),
-                'proveedor':        datos.get('proveedor', ''),
-                'variedad':         item.get('variedad', ''),
-                'kg':               item.get('cantidad', ''),
-                'ruc_transportista':datos.get('ruc_transportista', ''),
-                'transportista':    datos.get('transportista', ''),
-                'placa':            datos.get('placa', ''),
-                'licencia':         datos.get('licencia', ''),
-                'conductor':        datos.get('conductor', ''),
-                'zona':             datos.get('zona', ''),
-                'p_partida':        datos.get('p_partida', ''),
-                'p_llegada':        datos.get('p_llegada', ''),
-                'observaciones':    datos.get('observaciones', ''),
-                'archivo':          os.path.basename(ruta),
+                'fecha_emision':     datos.get('fecha_emision', ''),
+                'numero_guia':       datos.get('numero_guia', ''),
+                'motivo':            datos.get('motivo', ''),   # ← nueva columna
+                'ruc_cliente':       datos.get('ruc_cliente', ''),
+                'cliente':           datos.get('cliente', ''),
+                'ruc_proveedor':     datos.get('ruc_proveedor', ''),
+                'proveedor':         datos.get('proveedor', ''),
+                'variedad':          item.get('variedad', ''),
+                'kg':                item.get('cantidad', ''),
+                'ruc_transportista': datos.get('ruc_transportista', ''),
+                'transportista':     datos.get('transportista', ''),
+                'placa':             datos.get('placa', ''),
+                'licencia':          datos.get('licencia', ''),
+                'conductor':         datos.get('conductor', ''),
+                'zona':              datos.get('zona', ''),
+                'p_partida':         datos.get('p_partida', ''),
+                'p_llegada':         datos.get('p_llegada', ''),
+                'observaciones':     datos.get('observaciones', ''),
+                'archivo':           os.path.basename(ruta),
             }
             filas.append(fila)
 

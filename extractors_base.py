@@ -4,17 +4,14 @@ import re
 
 # -----------------------------------------------------------------------
 # VARIEDADES
-# Regla clave: en los PDFs de CONTANET la descripción del ítem es
-# "PALTA HASS DESCARTE ORGANICA" → HASS y ORGANICA NO son contiguos.
-# Por eso usamos patrones que buscan HASS *y* ORGANICA en la misma línea
-# (sin importar qué haya entre ellas).
+# HASS ORGANICA debe ir ANTES que HASS para detectar correctamente
+# "PALTA HASS DESCARTE ORGANICA" (HASS y ORGANICA no son contiguos).
 # -----------------------------------------------------------------------
 _ALIAS: list[tuple[str, str]] = [
-    # HASS ORGÁNICA — HASS y ORGANICA en cualquier orden, misma línea
+    # HASS ORGÁNICA — HASS y ORGANICA en la misma línea (cualquier orden)
     (r'HASS[^\n]*ORGAN[IÍ]C[AO]|ORGAN[IÍ]C[AO][^\n]*HASS', 'HASS ORGANICA'),
-    # "HASS ORG" abreviado
     (r'HASS[^\n]*\bORG\b|\bORG\b[^\n]*HASS',                'HASS ORGANICA'),
-    # HASS convencional (después de detectar orgánico)
+    # HASS convencional
     (r'\bHASS\b',                                             'HASS'),
     # Resto de variedades
     (r'\bFUERTE\b',                                           'FUERTE'),
@@ -23,26 +20,43 @@ _ALIAS: list[tuple[str, str]] = [
     (r'\bGEM\b',                                              'GEM'),
     (r'\bETTINGER\b',                                         'ETTINGER'),
     (r'\bNAVAL\b',                                            'NAVAL'),
+    (r'\bDESMEDRO\b',                                         'DESMEDRO'),
     (r'\bBINES?\b',                                           'BINES'),
     (r'\bJABAS?\b',                                           'JABAS'),
-    (r'\bDESMEDRO\b',                                         'DESMEDRO'),
 ]
 
-# Pre-compilar para rendimiento
 _ALIAS_COMPILED = [(re.compile(pat, re.IGNORECASE), canon) for pat, canon in _ALIAS]
 
-
+# -----------------------------------------------------------------------
+# COLUMNAS — orden en el Excel
+# 'motivo' se ubica entre 'numero_guia' y 'ruc_cliente'
+# -----------------------------------------------------------------------
 COLUMNAS = [
-    'fecha_emision', 'numero_guia', 'ruc_cliente', 'cliente',
-    'ruc_proveedor', 'proveedor', 'variedad', 'kg',
-    'ruc_transportista', 'transportista', 'placa', 'licencia',
-    'conductor', 'zona', 'p_partida', 'p_llegada', 'observaciones',
-    'archivo'
+    'fecha_emision',
+    'numero_guia',
+    'motivo',          # ← NUEVA columna entre N° Guía y RUC Cliente
+    'ruc_cliente',
+    'cliente',
+    'ruc_proveedor',
+    'proveedor',
+    'variedad',
+    'kg',
+    'ruc_transportista',
+    'transportista',
+    'placa',
+    'licencia',
+    'conductor',
+    'zona',
+    'p_partida',
+    'p_llegada',
+    'observaciones',
+    'archivo',
 ]
 
 NOMBRES_COLUMNAS = {
     'fecha_emision':     'Fecha de Emisión',
     'numero_guia':       'T°G (N° Guía)',
+    'motivo':            'Motivo de Traslado',   # ← nombre en Excel
     'ruc_cliente':       'RUC Cliente',
     'cliente':           'Cliente',
     'ruc_proveedor':     'RUC/DNI Proveedor',
@@ -58,7 +72,7 @@ NOMBRES_COLUMNAS = {
     'p_partida':         'P. Partida',
     'p_llegada':         'P. Llegada',
     'observaciones':     'Observaciones',
-    'archivo':           'Archivo Origen'
+    'archivo':           'Archivo Origen',
 }
 
 
@@ -92,8 +106,8 @@ def limpiar_valor(valor: str, prefijos=None) -> str:
 
 def extraer_variedad(texto: str) -> str:
     """
-    Devuelve la variedad canónica.
-    Detecta 'HASS ORGANICA' aunque en el PDF aparezca como
+    Detecta la variedad canónica.
+    'HASS ORGANICA' se detecta aunque en el PDF aparezca como
     'PALTA HASS DESCARTE ORGANICA' (HASS y ORGANICA separados por DESCARTE).
     """
     if not texto:
@@ -108,8 +122,8 @@ def extraer_variedad(texto: str) -> str:
 # RUC / DNI
 # -----------------------------------------------------------------------
 
-_RUC_RE   = re.compile(r'\b(\d{11})\b')
-_DNI_RE   = re.compile(r'\b(\d{8})\b')
+_RUC_RE    = re.compile(r'\b(\d{11})\b')
+_DNI_RE    = re.compile(r'\b(\d{8})\b')
 _SPLIT_RUC = re.compile(r'N[°ºo\s]*(\d{3})\s*\n(\d{8,})', re.IGNORECASE)
 
 
